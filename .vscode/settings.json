@@ -1,14 +1,19 @@
 {
     "rust-analyzer.showUnlinkedFileNotification": false,
-    // Doesn't show error for compile_error! macro
+    // Check with clippy but only the `cli` feature: `gui` and `cli` are
+    // mutually exclusive (guarded by compile_error! in src/main.rs), so
+    // --all-features would always fail the "both modes" guard.
     "rust-analyzer.check.overrideCommand": [
         "cargo",
         "clippy",
-        "--all-features",
+        "--features",
+        "cli",
         "--message-format=json",
         "--all-targets",
         "--workspace",
         "--all",
     ],
-    "rust-analyzer.cargo.features": "all",
+    // Analyze with the `cli` feature so the editor stays green.
+    // Switch to `gui` temporarily when working on the GUI mode.
+    "rust-analyzer.cargo.features": ["cli"],
 }
