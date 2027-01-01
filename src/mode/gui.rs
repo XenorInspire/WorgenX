@@ -18,7 +18,7 @@ use std::{
     env,
     fs::{File, OpenOptions},
     sync::{Arc, Mutex},
-    thread,
+    thread::{self, available_parallelism},
 };
 
 /// This function is responsible for scheduling in GUI mode the execution of the different features of the program according to the user's choices.
@@ -159,6 +159,8 @@ fn allocate_passwd_config_gui() -> PasswordConfig {
 ///
 fn main_wordlist_generation() {
     let mut again: String = String::from("y");
+    let num_cpus: usize = available_parallelism()
+        .map_or(1, |n| n.get());
 
     while again.eq("y") {
         let wordlist_values: WordlistValues = allocate_wordlist_config_gui();
@@ -195,7 +197,7 @@ fn main_wordlist_generation() {
         if let Err(e) = wordlist::wordlist_generation_scheduler(
             &wordlist_config,
             nb_of_passwords,
-            num_cpus::get(),
+            num_cpus,
             &filename,
             false,
         ) {
@@ -300,11 +302,13 @@ fn allocate_charset_options(
 ///
 fn main_benchmark() {
     let mut again: String = String::from("y");
+    let num_cpus: usize = available_parallelism()
+        .map_or(1, |n| n.get());
 
     while again.eq("y") {
         println!("The benchmark will start in 5 seconds...");
         thread::sleep(std::time::Duration::from_secs(5));
-        match benchmark::load_cpu_benchmark(num_cpus::get()) {
+        match benchmark::load_cpu_benchmark(num_cpus) {
             Ok(nb_of_passwords) => println!("Your CPU has generated {nb_of_passwords} passwords in 1 minute"),
             Err(e) => println!("{e}"),
         }

@@ -14,6 +14,7 @@ use std::{
     env,
     fs::{File, OpenOptions},
     sync::{Arc, Mutex},
+    thread::{available_parallelism},
 };
 
 /// This struct is built from PasswordConfig and optional arguments that will be used to generate the random password.
@@ -48,7 +49,9 @@ struct BenchmarkOptions {
 ///
 #[allow(clippy::too_many_lines)]
 fn build_command_context() -> Command {
-    let default_threads: &'static str = Box::leak(num_cpus::get().to_string().into_boxed_str()); // Ensure a static reference to the number of logical cores of the CPU
+    let num_cpus: usize = available_parallelism()
+        .map_or(1, |n| n.get());
+    let default_threads: &'static str = Box::leak(num_cpus.to_string().into_boxed_str()); // Ensure a static reference to the number of logical cores of the CPU
     let wordlist_command: Command = Command::new("wordlist")
         .arg_required_else_help(true)
         .arg(
