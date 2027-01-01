@@ -212,7 +212,7 @@ pub fn create_folder_if_not_exists(folder: &str) -> Result<(), SystemError> {
 ///
 #[cfg(target_family = "windows")]
 const fn get_invalid_chars() -> &'static [char] {
-    &['<', '>', ':', '"', '/', '\\', '|', '?', '*', '+', ',', ';', '=', '@', '\0', '\r', '\n',]
+    &['<', '>', ':', '"', '/', '\\', '|', '?', '*', '\0', '\r', '\n',]
 }
 
 /// This function sends the invalid chars for unix platforms.
