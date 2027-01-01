@@ -10,7 +10,7 @@ use serde_json::json;
 /// # Arguments
 ///
 /// * `password_config` - The password config structure.
-/// * `passwords` - The vector of passwords.
+/// * `passwords` - The slice of passwords.
 ///
 /// # Returns
 ///
@@ -18,7 +18,7 @@ use serde_json::json;
 ///
 pub fn password_config_to_json(
     password_config: &PasswordConfig,
-    passwords: &Vec<String>,
+    passwords: &[String],
 ) -> String {
     json!({
         "number_of_passwords": password_config.number_of_passwords,
