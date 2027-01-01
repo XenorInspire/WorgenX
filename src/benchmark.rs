@@ -50,6 +50,7 @@ pub fn load_cpu_benchmark(nb_of_threads: usize) -> Result<u64, WorgenXError> {
     let pb_clone: Arc<Mutex<ProgressBar>> = Arc::clone(&pb);
     let mut threads: Vec<JoinHandle<()>> = Vec::new();
     let shared_signal: Arc<AtomicBool> = Arc::new(AtomicBool::new(true));
+    GLOBAL_COUNTER.store(0, Ordering::SeqCst); // Reset the counter before starting the benchmark
     
     let progress_bar_thread: JoinHandle<Result<(), WorgenXError>> = thread::spawn(move || {
         println!("WorgenX CPU Benchmark is in progress...");
